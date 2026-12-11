@@ -59,6 +59,7 @@ namespace ContextMenuManager.Controls
                 regPath = value;
                 this.Text = this.ItemText;
                 this.Image = GuidInfo.GetImage(Guid);
+                FavoriteMarker.Refresh(this);
             }
         }
 
@@ -117,6 +118,7 @@ namespace ContextMenuManager.Controls
         public HandleGuidMenuItem TsiHandleGuid { get; set; }
 
         readonly ToolStripMenuItem TsiDetails = new ToolStripMenuItem(AppString.Menu.Details);
+        readonly ToolStripMenuItem TsiFavorite = new ToolStripMenuItem(AppString.Menu.AddFavorite);
 
         private void InitializeComponents()
         {
@@ -131,13 +133,18 @@ namespace ContextMenuManager.Controls
             TsiRegExport = new RegExportMenuItem(this);
             TsiDeleteMe = new DeleteMeMenuItem(this);
 
-            ContextMenuStrip.Items.AddRange(new ToolStripItem[] { TsiHandleGuid, new ToolStripSeparator(),
-                TsiDetails, new ToolStripSeparator(), TsiDeleteMe });
+            TsiFavorite.Click += (sender, e) => FavoriteList.Toggle(this);
+            ContextMenuStrip.Items.AddRange(new ToolStripItem[] { TsiFavorite, new ToolStripSeparator(), TsiHandleGuid,
+                new ToolStripSeparator(), TsiDetails, new ToolStripSeparator(), TsiDeleteMe });
 
             TsiDetails.DropDownItems.AddRange(new ToolStripItem[] { TsiSearch, new ToolStripSeparator(),
                 TsiFileProperties, TsiFileLocation, TsiRegLocation, TsiRegExport});
 
-            ContextMenuStrip.Opening += (sender, e) => TsiDeleteMe.Enabled = !(Guid.Equals(LnkOpenGuid) && AppConfig.ProtectOpenItem);
+            ContextMenuStrip.Opening += (sender, e) =>
+            {
+                TsiFavorite.Text = FavoriteMarker.MenuText(this);
+                TsiDeleteMe.Enabled = !(Guid.Equals(LnkOpenGuid) && AppConfig.ProtectOpenItem);
+            };
             ChkVisible.PreCheckChanging += TryProtectOpenItem;
         }
 

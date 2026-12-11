@@ -48,6 +48,7 @@ namespace ContextMenuManager.Controls
                 this.Image = this.ItemIcon.ToBitmap();
                 if(!HasIcon) this.Image = Image.ToTransparent();
                 BtnSubItems.Visible = IsMultiItem;
+                FavoriteMarker.Refresh(this);
             }
         }
 
@@ -383,6 +384,7 @@ namespace ContextMenuManager.Controls
         readonly ToolStripMenuItem TsiNoWorkDir = new ToolStripMenuItem(AppString.Menu.NoWorkingDirectory);
         readonly ToolStripMenuItem TsiNeverDefault = new ToolStripMenuItem(AppString.Menu.NeverDefault);
         readonly ToolStripMenuItem TsiDetails = new ToolStripMenuItem(AppString.Menu.Details);
+        readonly ToolStripMenuItem TsiFavorite = new ToolStripMenuItem(AppString.Menu.AddFavorite);
         readonly ToolStripMenuItem TsiShowAsDisabled = new ToolStripMenuItem(AppString.Menu.ShowAsDisabledIfHidden);
         readonly ToolStripMenuItem TsiClsidLocation = new ToolStripMenuItem(AppString.Menu.ClsidLocation);
 
@@ -400,8 +402,10 @@ namespace ContextMenuManager.Controls
             TsiRegExport = new RegExportMenuItem(this);
             TsiDeleteMe = new DeleteMeMenuItem(this);
 
-            ContextMenuStrip.Items.AddRange(new ToolStripItem[] { TsiChangeText, new ToolStripSeparator(), TsiItemIcon,
-                TsiPosition, TsiOtherAttributes, new ToolStripSeparator(), TsiDetails, new ToolStripSeparator(), TsiDeleteMe});
+            TsiFavorite.Click += (sender, e) => FavoriteList.Toggle(this);
+            ContextMenuStrip.Items.AddRange(new ToolStripItem[] { TsiFavorite, new ToolStripSeparator(), TsiChangeText,
+                new ToolStripSeparator(), TsiItemIcon, TsiPosition, TsiOtherAttributes, new ToolStripSeparator(),
+                TsiDetails, new ToolStripSeparator(), TsiDeleteMe});
 
             TsiItemIcon.DropDownItems.AddRange(new ToolStripItem[] { TsiChangeIcon, TsiDeleteIcon, TsiShieldIcon });
 
@@ -458,6 +462,7 @@ namespace ContextMenuManager.Controls
 
         private void RefreshMenuItem()
         {
+            TsiFavorite.Text = FavoriteMarker.MenuText(this);
             TsiOnlyWithShift.Visible = !IsSubItem;
             TsiDeleteMe.Enabled = !(IsOpenItem && AppConfig.ProtectOpenItem);
             TsiNoWorkDir.Checked = this.NoWorkingDirectory;

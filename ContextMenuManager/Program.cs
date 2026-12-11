@@ -15,7 +15,6 @@ namespace ContextMenuManager
             Application.SetCompatibleTextRenderingDefault(false);
             if(SingleInstance.IsRunning()) return;
             AppString.LoadStrings();
-            Updater.PeriodicUpdate();
             XmlDicHelper.ReloadDics();
             Application.Run(new MainForm());
         }

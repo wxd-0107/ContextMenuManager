@@ -82,6 +82,7 @@ namespace ContextMenuManager.Methods
             public static string Dictionaries { get; set; }
             public static string AppLanguage { get; set; }
             public static string Donate { get; set; }
+            public static string Favorite { get; set; }
         }
 
         /// <summary>状态栏</summary>
@@ -116,6 +117,7 @@ namespace ContextMenuManager.Methods
             public static string PublicReferences { get; set; }
             public static string CustomRegPath { get; set; }
             public static string IEMenu { get; set; }
+            public static string Favorite { get; set; }
         }
 
         /// <summary>程序内右键菜单</summary>
@@ -160,6 +162,8 @@ namespace ContextMenuManager.Methods
             public static string Save { get; set; }
             public static string FoldAll { get; set; }
             public static string UnfoldAll { get; set; }
+            public static string AddFavorite { get; set; }
+            public static string RemoveFavorite { get; set; }
         }
 
         /// <summary>对话框子窗口</summary>
@@ -253,6 +257,14 @@ namespace ContextMenuManager.Methods
             public static string WebDataReadFailed { get; set; }
             public static string OpenWebUrl { get; set; }
             public static string SelectSubMenuMode { get; set; }
+            public static string AddedToFavorite { get; set; }
+            public static string FavoriteAlreadyAdded { get; set; }
+            public static string FavoriteListEmpty { get; set; }
+            public static string FavoritesClosed { get; set; }
+            public static string FavoritesAlreadyOff { get; set; }
+            public static string ExportDisableRegDone { get; set; }
+            public static string ExportDisableRegEmpty { get; set; }
+            public static string ExportDisableRegSkipped { get; set; }
         }
 
         /// <summary>提示文本</summary>
@@ -275,6 +287,8 @@ namespace ContextMenuManager.Methods
             public static string CreateGroup { get; set; }
             public static string DropOrSelectObject { get; set; }
             public static string ImmediatelyCheck { get; set; }
+            public static string DisableFavorites { get; set; }
+            public static string ExportDisableReg { get; set; }
         }
 
         /// <summary>其他文本</summary>
@@ -328,6 +342,9 @@ namespace ContextMenuManager.Methods
             public static string SetPerceivedType { get; set; }
             public static string SetDefaultDropEffect { get; set; }
             public static string TopMost { get; set; }
+            public static string DisableFavorites { get; set; }
+            public static string FavoritedMark { get; set; }
+            public static string ExportDisableReg { get; set; }
         }
     }
 }

@@ -23,6 +23,7 @@ namespace ContextMenuManager.Controls.Interfaces
                 this.Checked = item.ItemVisible;
                 if(listItem is FoldSubItem subItem && subItem.FoldGroupItem != null) return;
                 if(listItem.FindForm() is ShellStoreDialog.ShellStoreForm) return;
+                if(listItem.Parent is FavoriteList) return;
                 if(AppConfig.HideDisabledItems) listItem.Visible = this.Checked;
             };
         }

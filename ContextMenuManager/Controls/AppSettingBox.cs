@@ -17,7 +17,6 @@ namespace ContextMenuManager.Controls
             this.Font = new Font(this.Font.FontFamily, this.Font.Size + 1F);
             mliConfigDir.AddCtrs(new Control[] { cmbConfigDir, btnConfigDir });
             mliBackup.AddCtrs(new Control[] { chkBackup, btnBackupDir });
-            mliUpdate.AddCtrs(new Control[] { cmbUpdate, btnUpdate });
             mliRepo.AddCtr(cmbRepo);
             mliTopMost.AddCtr(chkTopMost);
             mliProtect.AddCtr(chkProtect);
@@ -29,7 +28,6 @@ namespace ContextMenuManager.Controls
             mliHideDisabledItems.AddCtr(chkHideDisabledItems);
             mliHideSysStoreItems.AddCtr(chkHideSysStoreItems);
 
-            ToolTipBox.SetToolTip(btnUpdate, AppString.Tip.ImmediatelyCheck);
             ToolTipBox.SetToolTip(cmbConfigDir, AppString.Tip.ConfigPath);
             ToolTipBox.SetToolTip(btnConfigDir, AppString.Menu.FileLocation);
             ToolTipBox.SetToolTip(btnBackupDir, AppString.Menu.FileLocation);
@@ -38,23 +36,14 @@ namespace ContextMenuManager.Controls
             cmbConfigDir.Items.AddRange(new[] { AppString.Other.AppDataDir, AppString.Other.AppDir });
             cmbEngine.Items.AddRange(AppConfig.EngineUrlsDic.Keys.ToArray());
             cmbEngine.Items.Add(AppString.Other.CustomEngine);
-            cmbUpdate.Items.AddRange(new[] { AppString.Other.OnceAWeek, AppString.Other.OnceAMonth,
-                AppString.Other.OnceASeason, AppString.Other.NeverCheck });
 
-            cmbConfigDir.Width = cmbEngine.Width = cmbUpdate.Width = cmbRepo.Width = 120.DpiZoom();
-            cmbConfigDir.DropDownStyle = cmbEngine.DropDownStyle = cmbUpdate.DropDownStyle
+            cmbConfigDir.Width = cmbEngine.Width = cmbRepo.Width = 120.DpiZoom();
+            cmbConfigDir.DropDownStyle = cmbEngine.DropDownStyle
                 = cmbRepo.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbConfigDir.AutosizeDropDownWidth();
             cmbEngine.AutosizeDropDownWidth();
-            cmbUpdate.AutosizeDropDownWidth();
             cmbRepo.AutosizeDropDownWidth();
 
-            btnUpdate.MouseDown += (sender, e) =>
-            {
-                this.Cursor = Cursors.WaitCursor;
-                Updater.Update(true);
-                this.Cursor = Cursors.Default;
-            };
             btnConfigDir.MouseDown += (sender, e) => ExternalProgram.OpenDirectory(AppConfig.ConfigDir);
             btnBackupDir.MouseDown += (sender, e) => ExternalProgram.OpenDirectory(AppConfig.BackupDir);
             chkBackup.CheckChanged += () => AppConfig.AutoBackup = chkBackup.Checked;
@@ -67,7 +56,6 @@ namespace ContextMenuManager.Controls
             chkHideSysStoreItems.CheckChanged += () => AppConfig.HideSysStoreItems = chkHideSysStoreItems.Checked;
             cmbRepo.SelectionChangeCommitted += (sender, e) => AppConfig.RequestUseGithub = cmbRepo.SelectedIndex == 0;
             chkShowFilePath.CheckChanged += () => AppConfig.ShowFilePath = chkShowFilePath.Checked;
-            cmbUpdate.SelectionChangeCommitted += (sender, e) => ChangeUpdateFrequency();
             cmbConfigDir.SelectionChangeCommitted += (sender, e) => ChangeConfigDir();
             cmbEngine.SelectionChangeCommitted += (sender, e) => ChangeEngineUrl();
             this.ResumeLayout();
@@ -92,13 +80,6 @@ namespace ContextMenuManager.Controls
         };
         readonly MyCheckBox chkBackup = new MyCheckBox();
         readonly PictureButton btnBackupDir = new PictureButton(AppImage.Open);
-
-        readonly MyListItem mliUpdate = new MyListItem
-        {
-            Text = AppString.Other.SetUpdateFrequency
-        };
-        readonly ComboBox cmbUpdate = new ComboBox();
-        readonly PictureButton btnUpdate = new PictureButton(AppImage.CheckUpdate);
 
         readonly MyListItem mliTopMost = new MyListItem
         {
@@ -163,12 +144,11 @@ namespace ContextMenuManager.Controls
 
         public void LoadItems()
         {
-            this.AddItems(new[] { mliConfigDir, mliUpdate, mliRepo, mliEngine, mliBackup, mliTopMost, mliProtect, mliShowFilePath,
+            this.AddItems(new[] { mliConfigDir, mliRepo, mliEngine, mliBackup, mliTopMost, mliProtect, mliShowFilePath,
                 mliHideDisabledItems, mliHideSysStoreItems, mliOpenMoreRegedit, mliOpenMoreExplorer, mliWinXSortable });
             foreach(MyListItem item in this.Controls) item.HasImage = false;
             cmbConfigDir.SelectedIndex = AppConfig.SaveToAppDir ? 1 : 0;
             cmbRepo.SelectedIndex = AppConfig.RequestUseGithub ? 0 : 1;
-            cmbUpdate.SelectedIndex = GetUpdateSelectIndex();
             cmbEngine.SelectedIndex = GetEngineSelectIndex();
             chkBackup.Checked = AppConfig.AutoBackup;
             chkTopMost.Checked = this.FindForm().TopMost;
@@ -213,36 +193,6 @@ namespace ContextMenuManager.Controls
                     cmbEngine.SelectedIndex = GetEngineSelectIndex();
                 }
             }
-        }
-
-        private void ChangeUpdateFrequency()
-        {
-            int day = 30;
-            switch(cmbUpdate.SelectedIndex)
-            {
-                case 0:
-                    day = 7; break;
-                case 2:
-                    day = 90; break;
-                case 3:
-                    day = -1; break;
-            }
-            AppConfig.UpdateFrequency = day;
-        }
-
-        private int GetUpdateSelectIndex()
-        {
-            int index = 1;
-            switch(AppConfig.UpdateFrequency)
-            {
-                case 7:
-                    index = 0; break;
-                case 90:
-                    index = 2; break;
-                case -1:
-                    index = 3; break;
-            }
-            return index;
         }
 
         private int GetEngineSelectIndex()

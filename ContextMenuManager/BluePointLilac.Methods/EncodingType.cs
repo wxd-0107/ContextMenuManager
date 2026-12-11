@@ -49,8 +49,10 @@ namespace BluePointLilac.Methods
                 {
                     if(curByte >= 0x80)
                     {
-                        //判断当前 
-                        while(((curByte <<= 1) & 0x80) != 0) count++;
+                        //用 int 左移并只保留低 8 位。Debug 开启了溢出检查，
+                        //直接对 byte 做 <<= 会在截断回 byte 时抛出算术溢出。
+                        int bits = curByte;
+                        while(((bits = (bits << 1) & 0xFF) & 0x80) != 0) count++;
                         //标记位首位若为非0 则至少以2个1开始 如:110XXXXX...........1111110X 
                         if(count == 1 || count > 6) return false;
                     }

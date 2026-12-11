@@ -31,7 +31,7 @@ namespace ContextMenuManager
             DragDropToAnalysis();
             AddContextMenus();
             ResizeSideBar();
-            JumpItem(0, 0);
+            JumpItem(0, 2);
         }
 
         readonly MyToolBarButton[] ToolBarButtons =
@@ -45,9 +45,9 @@ namespace ContextMenuManager
 
         private Control[] MainControls => new Control[]
         {
-            shellList, shellNewList, sendToList, openWithList, winXList,
+            shellList, shellNewList, sendToList, openWithList, winXList, favoriteList,
             enhanceMenusList, detailedEditList, guidBlockedList, iEList,
-            appSettingBox, languagesBox, dictionariesBox, aboutMeBox, donateBox
+            appSettingBox, languagesBox, dictionariesBox, aboutMeBox
         };
 
         readonly ShellList shellList = new ShellList();
@@ -55,6 +55,7 @@ namespace ContextMenuManager
         readonly SendToList sendToList = new SendToList();
         readonly OpenWithList openWithList = new OpenWithList();
         readonly WinXList winXList = new WinXList();
+        readonly FavoriteList favoriteList = new FavoriteList();
 
         readonly EnhanceMenusList enhanceMenusList = new EnhanceMenusList();
         readonly DetailedEditList detailedEditList = new DetailedEditList();
@@ -65,11 +66,12 @@ namespace ContextMenuManager
         readonly LanguagesBox languagesBox = new LanguagesBox();
         readonly DictionariesBox dictionariesBox = new DictionariesBox();
         readonly ReadOnlyRichTextBox aboutMeBox = new ReadOnlyRichTextBox();
-        readonly DonateBox donateBox = new DonateBox();
         readonly ExplorerRestarter explorerRestarter = new ExplorerRestarter();
 
         static readonly string[] GeneralItems =
         {
+            AppString.SideBar.Favorite,
+            null,
             AppString.SideBar.File,
             AppString.SideBar.Folder,
             AppString.SideBar.Directory,
@@ -89,6 +91,8 @@ namespace ContextMenuManager
         };
         static readonly string[] GeneralItemInfos =
         {
+            AppString.StatusBar.Favorite,
+            null,
             AppString.StatusBar.File,
             AppString.StatusBar.Folder,
             AppString.StatusBar.Directory,
@@ -164,8 +168,7 @@ namespace ContextMenuManager
             AppString.SideBar.AppSetting,
             AppString.SideBar.AppLanguage,
             AppString.SideBar.Dictionaries,
-            AppString.SideBar.AboutApp,
-            AppString.SideBar.Donate
+            AppString.SideBar.AboutApp
         };
 
         static readonly string[] SettingItems =
@@ -325,16 +328,18 @@ namespace ContextMenuManager
         {
             switch(SideBar.SelectedIndex)
             {
-                case 11:
-                    shellNewList.LoadItems(); shellNewList.Visible = true; break;
-                case 12:
-                    sendToList.LoadItems(); sendToList.Visible = true; break;
+                case 0:
+                    favoriteList.LoadItems(); favoriteList.Visible = true; break;
                 case 13:
-                    openWithList.LoadItems(); openWithList.Visible = true; break;
+                    shellNewList.LoadItems(); shellNewList.Visible = true; break;
+                case 14:
+                    sendToList.LoadItems(); sendToList.Visible = true; break;
                 case 15:
+                    openWithList.LoadItems(); openWithList.Visible = true; break;
+                case 17:
                     winXList.LoadItems(); winXList.Visible = true; break;
                 default:
-                    shellList.Scene = GeneralShellScenes[SideBar.SelectedIndex];
+                    shellList.Scene = GeneralShellScenes[SideBar.SelectedIndex - 2];
                     shellList.LoadItems(); shellList.Visible = true; break;
             }
         }
@@ -383,8 +388,6 @@ namespace ContextMenuManager
                 case 3:
                     if(aboutMeBox.TextLength == 0) aboutMeBox.LoadIni(AppString.Other.AboutApp);
                     aboutMeBox.Visible = true; break;
-                case 4:
-                    donateBox.Visible = true; break;
             }
         }
 

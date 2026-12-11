@@ -872,26 +872,27 @@ namespace ContextMenuManager.Controls
                     case Scenes.File:
                         txts = new[] { AppString.ToolBar.Home, AppString.SideBar.File };
                         image = AppImage.File;
+                        index2 = 2;
                         break;
                     case Scenes.Folder:
                         txts = new[] { AppString.ToolBar.Home, AppString.SideBar.Folder };
                         image = AppImage.Folder;
-                        index2 = 1;
+                        index2 = 3;
                         break;
                     case Scenes.Directory:
                         txts = new[] { AppString.ToolBar.Home, AppString.SideBar.Directory };
                         image = AppImage.Directory;
-                        index2 = 2;
+                        index2 = 4;
                         break;
                     case Scenes.Drive:
                         txts = new[] { AppString.ToolBar.Home, AppString.SideBar.Drive };
                         image = AppImage.Drive;
-                        index2 = 5;
+                        index2 = 7;
                         break;
                     case Scenes.AllObjects:
                         txts = new[] { AppString.ToolBar.Home, AppString.SideBar.AllObjects };
                         image = AppImage.AllObjects;
-                        index2 = 6;
+                        index2 = 8;
                         break;
                     case Scenes.LnkFile:
                         txts = new[] { AppString.ToolBar.Type, AppString.SideBar.LnkFile };

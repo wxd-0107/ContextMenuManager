@@ -292,5 +292,40 @@ namespace BluePointLilac.Controls
         {
             flpControls.Controls.SetChildIndex(ctr, newIndex + 1);
         }
+
+        private Label lblFavoriteMark;
+
+        public void SetFavoriteMark(bool visible, string text)
+        {
+            if(lblFavoriteMark == null)
+            {
+                lblFavoriteMark = new Label
+                {
+                    Name = "FavoriteMark",
+                    AutoSize = true,
+                    TextAlign = ContentAlignment.MiddleCenter,
+                    ForeColor = Color.FromArgb(166, 90, 0),
+                    BackColor = Color.FromArgb(255, 236, 204),
+                    Font = new Font(this.Font.FontFamily, this.Font.Size, FontStyle.Bold),
+                    Visible = false
+                };
+                lblFavoriteMark.MouseEnter += (sender, e) => this.OnMouseEnter(e);
+                lblFavoriteMark.MouseDown += (sender, e) => this.OnMouseDown(e);
+                this.Controls.Add(lblFavoriteMark);
+                lblFavoriteMark.BringToFront();
+                lblText.Resize += (sender, e) => PlaceFavoriteMark();
+                this.Resize += (sender, e) => PlaceFavoriteMark();
+            }
+            lblFavoriteMark.Text = text;
+            lblFavoriteMark.Visible = visible;
+            PlaceFavoriteMark();
+        }
+
+        private void PlaceFavoriteMark()
+        {
+            if(lblFavoriteMark == null || !lblFavoriteMark.Visible) return;
+            lblFavoriteMark.Left = lblText.Right + 8.DpiZoom();
+            lblFavoriteMark.Top = Math.Max(0, (this.ClientSize.Height - lblFavoriteMark.Height) / 2);
+        }
     }
 }
