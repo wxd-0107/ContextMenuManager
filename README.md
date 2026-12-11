@@ -44,29 +44,3 @@
 通过其他程序禁用的菜单项目。请先使用对应程序还原，不然可能无法在此程序中看到它。
 
 * 此程序不用于清理未卸载干净的程序，但是可以帮助你快速定位菜单项相关注册表位置和文件位置，<br>你可以根据相关内容进行你的操作。如果你是一个电脑小白，建议只使用启用\禁用功能。
-
-## 联系作者
-* 程序由我个人独立开发，当然也要感谢 [萌研社][PcMoe] 站长 @坑晨 平时的答疑解惑。<br>
-能力有限，难免出现一些Bug，欢迎大家积极反馈Bug和提出优化建议。
-* 个人B站：[蓝点lilac][Bilibili]（欢迎大家关注我！）
-* 个人邮箱：1617859183@qq.com
-
-## 捐赠作者
-此程序完全免费，如果你觉得这个程序对你有所帮助，可以通过扫面下方二维码（微信、支付宝、QQ）<br>
-进行捐赠，金额请随意，谢谢你的理解和支持！更加期待你为此项目点亮Star（这对我很重要！）<br>
-[捐赠名单](Donate.md)<br>![][Donate]
-
-## 项目收藏
-[![Stargazers over time](https://starchart.cc/BluePointLilac/ContextMenuManager.svg)](https://starchart.cc/BluePointLilac/ContextMenuManager)
-
-  [Latest]: https://github.com/BluePointLilac/ContextMenuManager/releases/latest
-  [GitHub Releases]: https://github.com/BluePointLilac/ContextMenuManager/releases
-  [Gitee Releases]: https://gitee.com/BluePointLilac/ContextMenuManager/releases
-  [.NET Framework]:https://dotnet.microsoft.com/download/dotnet-framework
-  [EasyIcon]: https://www.easyicon.net/1208132-mouse_icon.html
-  [AppIcon]: ContextMenuManager/Properties/AppIcon.ico
-  [AppImage]: ContextMenuManager/Properties/Resources/Images
-  [IconFont]: https://www.iconfont.cn
-  [PcMoe]: http://www.pcmoe.net
-  [Bilibili]: https://space.bilibili.com/34492771
-  [Donate]: ContextMenuManager/Properties/Resources/Images/Donate.png
